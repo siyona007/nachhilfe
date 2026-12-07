@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siyona Nachhilfe – Nachhilfe, aber mit Freundinnen-Vibes</title>
+    
+    <!-- Google Fonts: Fredoka (weiche Display-Schrift wie auf der Rechnung), Caveat (handschriftlich), Plus Jakarta Sans (modern & lesbar) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            bg: '#F4EFEA',
+                            light: '#FAF7F2',
+                            card: '#EFE8DF',
+                        },
+                        sand: {
+                            DEFAULT: '#E8D9C5',
+                            dark: '#D8C3A8',
+                        },
+                        blush: {
+                            box: '#F5E1DF',
+                            light: '#F8E5E3',
+                            petal: '#E5A9A9',
+                            flower: '#DCA3A3',
+                        },
+                        cocoa: {
+                            DEFAULT: '#5C3D2E',
+                            dark: '#4A3022',
+                            muted: '#7A5C4D',
+                        },
+                        pollen: '#E8C587'
+                    },
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        hand: ['Caveat', 'cursive'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        '2xl': '1rem',
+                        '3xl': '1.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Sanfte Grundstile passend zur Ästhetik der Rechnung */
+        body {
+            background-color: #F4EFEA;
+            color: #5C3D2E;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Dezente Papier-/Rechnungstextur im Hintergrund */
+        .editorial-paper {
+            background-image: radial-gradient(rgba(92, 61, 46, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Sanfte Hover-Bewegung für Karten */
+        .soft-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .soft-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Langsame, liebevolle Rotation für die Pastellblüte */
+        @keyframes gentleFloat {
+            0%, 100% { transform: rotate(-4deg) translateY(0px); }
+            50% { transform: rotate(4deg) translateY(-6px); }
+        }
+        .flower-float {
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+
+        /* Custom Radio-Buttons im Rechnungs-Look */
+        .duration-radio:checked + label {
+            background-color: #E8D9C5;
+            border-color: #5C3D2E;
+            color: #4A3022;
+        }
+        .subject-radio:checked + label {
+            background-color: #5C3D2E;
+            color: #FAF7F2;
+            border-color: #5C3D2E;
+        }
+    </style>
+</head>
+<body class="editorial-paper antialiased selection:bg-blush-petal selection:text-cocoa-dark">
+
+    <!-- ==========================================
+         STICKY NAVIGATION (Creme-Look)
+    =========================================== -->
+    <header class="sticky top-0 z-40 bg-cream-bg/90 backdrop-blur-md border-b border-sand/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+            <!-- Logo mit der charakteristischen Pastellblüte -->
+            <a href="#start" class="flex items-center gap-2.5 group focus:outline-none">
+                <svg class="w-8 h-8 transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- 5 abgerundete Blütenblätter wie auf der Rechnung -->
+                    <g fill="#E5A9A9">
+                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(0 50 50)"/>
+                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(72 50 50)"/>
+                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(144 50 50)"/>
+                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(216 50 50)"/>
+                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(288 50 50)"/>
+                    </g>
+                    <!-- Sandfarbenes Blütenzentrum -->
+                    <circle cx="50" cy="50" r="11" fill="#E8C587"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-2xl tracking-tight text-cocoa leading-none">Siyona</span>
+                    <span class="font-hand text-sm text-cocoa-muted leading-none mt-0.5">Nachhilfe mit Herz</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-cocoa-muted">
+                <a href="#start" class="hover:text-cocoa transition-colors">Start</a>
+                <a href="#ueber-mich" class="hover:text-cocoa transition-colors">Über mich</a>
+                <a href="#faecher-ablauf" class="hover:text-cocoa transition-colors">Fächer & Ablauf</a>
+                <a href="#preise" class="hover:text-cocoa transition-colors">Preise</a>
+                <a href="#anfrage" class="hover:text-cocoa transition-colors">Anfrage</a>
+            </nav>
+
+            <!-- CTA & Mobile Menu Toggle -->
+            <div class="flex items-center gap-2.5">
+                <a href="#anfrage" class="inline-flex items-center gap-1.5 bg-cocoa hover:bg-cocoa-dark text-cream-light font-semibold text-sm px-4 py-2.5 rounded-2xl transition-all active:scale-95">
+                    <span>Kennenlernen</span>
+                    <span aria-hidden="true">♥</span>
+                </a>
+                <button id="mobileMenuBtn" type="button" aria-label="Menü öffnen" class="md:hidden p-2.5 rounded-2xl bg-cream-card text-cocoa hover:bg-sand transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream-light border-b border-sand px-4 pt-2 pb-5 space-y-1.5">
+            <a href="#start" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-cocoa hover:bg-cream-card">Start</a>
+            <a href="#ueber-mich" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-cocoa hover:bg-cream-card">Über mich</a>
+            <a href="#faecher-ablauf" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-cocoa hover:bg-cream-card">Fächer & Ablauf</a>
+            <a href="#preise" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-cocoa hover:bg-cream-card">Preise</a>
+            <a href="#anfrage" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-cocoa hover:bg-cream-card">Unverbindlich anfragen</a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-16 sm:space-y-24">
+
+        <!-- ==========================================
+             1. HERO-SEKTION (Im Stil des Rechnungskopfs)
+        =========================================== -->
+        <section id="start" class="relative bg-cream-light border border-sand/80 rounded-3xl p-6 sm:p-10 md:p-12 overflow-hidden">
+            
+            <!-- Rechnungs-Metazeile oben (wie auf der Vorlage) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-8 text-center">
+                <div class="bg-cream-card rounded-xl py-2 px-3 text-xs font-semibold tracking-wide text-cocoa-muted">
+                    KLASSE 5 BIS 10
+                </div>
+                <div class="bg-sand/70 rounded-xl py-2 px-3 text-xs font-semibold tracking-wide text-cocoa">
+                    ENGLISCH · DEUTSCH · MATHE
+                </div>
+                <div class="bg-cream-card rounded-xl py-2 px-3 text-xs font-semibold tracking-wide text-cocoa-muted">
+                    100 % ONLINE VIA TEAMS
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                <div class="max-w-2xl space-y-5">
+                    <!-- Handschriftliche Subline -->
+                    <p class="font-hand text-2xl sm:text-3xl font-semibold text-cocoa-muted tracking-wide">
+                        Nachhilfe, aber mit Freundinnen-Vibes ✨
+                    </p>
+
+                    <!-- Hauptüberschrift in Fredoka Schokoladenbraun -->
+                    <h1 class="font-display font-bold text-3xl sm:text-5xl md:text-[3.25rem] text-cocoa leading-[1.12] tracking-tight">
+                        Kein Stress, keine Angst – wir holen deine Traumnoten gemeinsam!
+                    </h1>
+
+                    <!-- ENFP-Fließtext -->
+                    <p class="text-base sm:text-lg text-cocoa-muted leading-relaxed">
+                        Schule fühlt sich manchmal an wie ein riesiger Berg aus Vokabeln, Aufsätzen und Mathe-Formeln? Atme tief durch! Bei mir gibt es <strong class="font-semibold text-cocoa">kein steifes Lehrer-Gerede und null Druck</strong>. Wir gehen das Ganze locker-flockig an – wie mit einer klugen Freundin aus der Oberstufe, die dir alles in Ruhe erklärt, dich anfeuert und Schritt für Schritt mit dir durchzieht.
+                    </p>
+
+                    <!-- Buttons -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                        <a href="#anfrage" class="inline-flex justify-center items-center gap-2 bg-cocoa hover:bg-cocoa-dark text-cream-light font-semibold px-6 py-3.5 rounded-2xl transition-all active:scale-95 text-center">
+                            <span>Unverbindlich schreiben</span>
+                            <span class="text-blush-petal">♥</span>
+                        </a>
+                        <a href="#preise" class="inline-flex justify-center items-center gap-2 bg-sand/80 hover:bg-sand text-cocoa font-semibold px-6 py-3.5 rounded-2xl transition-all text-center">
+                            <span>Preise & Pakete ansehen</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Große Pastellblüten-Illustration (genau wie oben rechts auf der Rechnung) -->
+                <div class="self-center md:self-start shrink-0">
+                    <div class="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
+                        <svg class="w-full h-full flower-float" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastellrosa Blüte">
+                            <g fill="#E5A9A9">
+                                <ellipse cx="60" cy="28" rx="16" ry="25" transform="rotate(0 60 60)"/>
+                                <ellipse cx="60" cy="28" rx="16" ry="25" transform="rotate(72 60 60)"/>
+                                <ellipse cx="60" cy="28" rx="16" ry="25" transform="rotate(144 60 60)"/>
+                                <ellipse cx="60" cy="28" rx="16" ry="25" transform="rotate(216 60 60)"/>
+                                <ellipse cx="60" cy="28" rx="16" ry="25" transform="rotate(288 60 60)"/>
+                            </g>
+                            <circle cx="60" cy="60" r="13" fill="#E8C587"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kleiner Herzens-Hinweis am unteren Rand der Hero-Box -->
+            <div class="mt-8 pt-5 border-t border-sand/60 flex flex-wrap items-center justify-between gap-3 text-sm text-cocoa-muted">
+                <div class="flex items-center gap-2">
+                    <span class="text-cocoa text-base">♥</span>
+                    <span>Stets verständnisvoll, geduldig & auf Augenhöhe</span>
+                </div>
+                <span class="font-hand text-xl text-cocoa">Zusammen schaffen wir das!</span>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. ÜBER MICH (SIYONA)
+        =========================================== -->
+        <section id="ueber-mich" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Linke Spalte: Steckbrief-Karte im Rechnungs-"VON"-Stil -->
+                <div class="lg:col-span-5 bg-cream-card border border-sand/70 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-cocoa-muted mb-2">
+                            VON MIR FÜR DICH
+                        </span>
+                        <h2 class="font-display font-bold text-3xl text-cocoa">
+                            Hey, ich bin Siyona!
+                        </h2>
+                        <p class="font-hand text-2xl text-cocoa-muted mt-1">
+                            Deine kluge Freundin aus der Oberstufe
+                        </p>
+
+                        <!-- Kleiner visueller Avatar / Badge im warmen Rechnungs-Design -->
+                        <div class="mt-6 bg-cream-light border border-sand rounded-2xl p-4 flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-blush-box flex items-center justify-center shrink-0">
+                                <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none">
+                                    <g fill="#DCA3A3">
+                                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(0 50 50)"/>
+                                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(72 50 50)"/>
+                                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(144 50 50)"/>
+                                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(216 50 50)"/>
+                                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(288 50 50)"/>
+                                    </g>
+                                    <circle cx="50" cy="50" r="11" fill="#E8C587"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-bold text-cocoa text-base">Siyona, 21 Jahre</p>
+                                <p class="text-sm text-cocoa-muted">Jura-Studentin & Nachhilfe-Coach</p>
+                                <p class="text-xs text-cocoa-muted mt-0.5">Für Klasse 5 bis 10 · Online</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Werte-Badges -->
+                    <div class="grid grid-cols-2 gap-2.5 pt-2">
+                        <div class="bg-blush-box/80 rounded-2xl p-3 text-center">
+                            <span class="block text-sm font-bold text-cocoa">Immer verständnisvoll</span>
+                        </div>
+                        <div class="bg-cream-light rounded-2xl p-3 text-center border border-sand/60">
+                            <span class="block text-sm font-bold text-cocoa">Keine blöden Fragen</span>
+                        </div>
+                        <div class="bg-cream-light rounded-2xl p-3 text-center border border-sand/60">
+                            <span class="block text-sm font-bold text-cocoa">Struktur + gute Laune</span>
+                        </div>
+                        <div class="bg-blush-box/80 rounded-2xl p-3 text-center">
+                            <span class="block text-sm font-bold text-cocoa">Gemeinsam durchziehen</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Persönliche Geschichte & Philosophie -->
+                <div class="lg:col-span-7 bg-cream-light border border-sand/80 rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <span class="inline-block bg-sand/70 text-cocoa text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                            Über mich & mein Motto
+                        </span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-cocoa leading-snug">
+                            Lernen fällt so viel leichter, wenn man sich dabei wohlfühlt!
+                        </h3>
+                        <p class="text-cocoa-muted leading-relaxed">
+                            Ich bin <strong class="text-cocoa font-semibold">21 Jahre alt, studiere Jura</strong> und weiß aus eigener Erfahrung ganz genau, wie überwältigend Prüfungsstoff, Hausaufgaben und Leistungsdruck manchmal sein können. Genau deshalb möchte ich neben dem Studium Kindern und Jugendlichen von der <strong class="text-cocoa font-semibold">5. bis zur 10. Klasse</strong> helfen, ihre ganz persönlichen Traumnoten zu schreiben!
+                        </p>
+                        <p class="text-cocoa-muted leading-relaxed">
+                            Mein Geheimrezept? Ich begegne dir nicht wie eine strenge Lehrerin mit erhobenem Zeigefinger, sondern wie eine <strong class="text-cocoa font-semibold">kluge Freundin aus der Oberstufe</strong>. Wenn du etwas beim ersten oder dritten Mal noch nicht verstehst – überhaupt kein Problem! Wir lachen drüber, suchen einen anderen Weg, bis es *Klick* macht, und ziehen das Thema gemeinsam durch.
+                        </p>
+                    </div>
+
+                    <!-- Zitat-Box im Puderrosa-Look der Rechnung -->
+                    <div class="bg-blush-box rounded-2xl p-5 border border-blush-petal/40">
+                        <p class="text-sm sm:text-base text-cocoa leading-relaxed">
+                            „Kein Stress, keine Angst – ich bin stets verständnisvoll und einfach da, um dir zu helfen. Du musst da nicht alleine durch!“
+                        </p>
+                        <div class="mt-2.5 flex items-center gap-2">
+                            <span class="text-cocoa text-lg">♥</span>
+                            <span class="font-hand text-2xl font-bold text-cocoa">Alles Liebe, Siyona</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. FÄCHER & SO LÄUFT'S AB
+        =========================================== -->
+        <section id="faecher-ablauf" class="scroll-mt-24 space-y-10">
+            <!-- Sektions-Header -->
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <p class="font-hand text-2xl text-cocoa-muted">Alle Hauptfächer · Klasse 5–10</p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-cocoa">
+                    Wobei ich dich unterstütze
+                </h2>
+                <p class="text-cocoa-muted text-sm sm:text-base">
+                    Egal ob Hausaufgaben-Chaos, Vokabeltest oder die nächste große Klassenarbeit – wir machen dich fit in allen drei Hauptfächern.
+                </p>
+            </div>
+
+            <!-- 3 Fächer-Karten -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Englisch -->
+                <div class="soft-card bg-cream-light border border-sand/80 rounded-3xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-2xl bg-blush-box flex items-center justify-center text-cocoa font-display font-bold text-lg">
+                        EN
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-cocoa">Englisch</h3>
+                    <p class="text-sm text-cocoa-muted leading-relaxed">
+                        Vokabeln endlich merken, Zeitformen (Tenses) entspannt durchblicken, Texte schreiben und vor allem ohne Angst frei sprechen.
+                    </p>
+                </div>
+
+                <!-- Deutsch -->
+                <div class="soft-card bg-cream-light border border-sand/80 rounded-3xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-2xl bg-sand flex items-center justify-center text-cocoa font-display font-bold text-lg">
+                        DE
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-cocoa">Deutsch</h3>
+                    <p class="text-sm text-cocoa-muted leading-relaxed">
+                        Aufsätze, Erörterungen und Textanalysen Schritt für Schritt aufbauen, Rechtschreibung festigen und Leseverständnis stärken.
+                    </p>
+                </div>
+
+                <!-- Mathe -->
+                <div class="soft-card bg-cream-light border border-sand/80 rounded-3xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-2xl bg-blush-box flex items-center justify-center text-cocoa font-display font-bold text-lg">
+                        MA
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-cocoa">Mathe</h3>
+                    <p class="text-sm text-cocoa-muted leading-relaxed">
+                        Formeln und Gleichungen knacken! Wir schauen uns in Ruhe an, *warum* man etwas so rechnet, statt nur stur auswendig zu lernen.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SO LÄUFT EINE STUNDE AB (Im Rechnungs-Tabellen-Stil) -->
+            <div class="bg-cream-light border border-sand/80 rounded-3xl overflow-hidden">
+                <!-- Tabellen-Kopfzeile wie auf der Rechnung (POS. | ABLAUF | DEIN VORTEIL) -->
+                <div class="bg-sand px-6 py-3.5 grid grid-cols-12 text-xs font-bold uppercase tracking-wider text-cocoa">
+                    <div class="col-span-2 sm:col-span-1">SCHRITT</div>
+                    <div class="col-span-10 sm:col-span-7">SO LÄUFT UNSERE NACHHILFE AB</div>
+                    <div class="hidden sm:block sm:col-span-4 text-right">DEIN VIBE</div>
+                </div>
+
+                <div class="divide-y divide-sand/60">
+                    <!-- Schritt 1 -->
+                    <div class="px-6 py-5 grid grid-cols-12 items-center gap-3 hover:bg-cream-card/50 transition-colors">
+                        <div class="col-span-2 sm:col-span-1 font-display font-bold text-lg text-cocoa">1</div>
+                        <div class="col-span-10 sm:col-span-7">
+                            <h4 class="font-bold text-cocoa text-base">1 Stunde vorher: Dein Besprechungslink kommt</h4>
+                            <p class="text-sm text-cocoa-muted mt-0.5">
+                                Ich schicke dir den Einladungslink ganz zuverlässig 1 Stunde vor Beginn zu – so bist du entspannt drauf gefasst und hast keinen Technik-Stress.
+                            </p>
+                        </div>
+                        <div class="col-span-12 sm:col-span-4 sm:text-right">
+                            <span class="inline-block bg-cream-card text-cocoa text-xs font-semibold px-3 py-1.5 rounded-xl">
+                                Entspannt ankommen
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Schritt 2 -->
+                    <div class="px-6 py-5 grid grid-cols-12 items-center gap-3 hover:bg-cream-card/50 transition-colors">
+                        <div class="col-span-2 sm:col-span-1 font-display font-bold text-lg text-cocoa">2</div>
+                        <div class="col-span-10 sm:col-span-7">
+                            <h4 class="font-bold text-cocoa text-base">Online über Microsoft Teams</h4>
+                            <p class="text-sm text-cocoa-muted mt-0.5">
+                                Wir treffen uns gemütlich online über Teams. Du sitzt in deinem Wohlfühlzimmer, ganz ohne Anfahrtszeit.
+                            </p>
+                        </div>
+                        <div class="col-span-12 sm:col-span-4 sm:text-right">
+                            <span class="inline-block bg-blush-box text-cocoa text-xs font-semibold px-3 py-1.5 rounded-xl">
+                                Gemütlich von zu Hause
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Schritt 3 -->
+                    <div class="px-6 py-5 grid grid-cols-12 items-center gap-3 hover:bg-cream-card/50 transition-colors">
+                        <div class="col-span-2 sm:col-span-1 font-display font-bold text-lg text-cocoa">3</div>
+                        <div class="col-span-10 sm:col-span-7">
+                            <h4 class="font-bold text-cocoa text-base">Interaktiv via Bildschirmübertragung</h4>
+                            <p class="text-sm text-cocoa-muted mt-0.5">
+                                Wir teilen den Bildschirm und lösen deine Aufgaben, Arbeitsblätter und Übungen gemeinsam live – bis alles sitzt!
+                            </p>
+                        </div>
+                        <div class="col-span-12 sm:col-span-4 sm:text-right">
+                            <span class="inline-block bg-sand/80 text-cocoa text-xs font-semibold px-3 py-1.5 rounded-xl">
+                                Live & interaktiv
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. PREISE & PAKETE (Rechnungs-Spalten-Look)
+        =========================================== -->
+        <section id="preise" class="scroll-mt-24 space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <p class="font-hand text-2xl text-cocoa-muted">Klar, fair & ohne Vertragsbindung</p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-cocoa">
+                    Meine Preise
+                </h2>
+                <p class="text-cocoa-muted text-sm sm:text-base">
+                    Du buchst immer genau so viel, wie du gerade brauchst. Damit der Kopf frisch bleibt, sind pro Tag höchstens 90 Minuten buchbar.
+                </p>
+            </div>
+
+            <!-- 3 Preiskarten -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                
+                <!-- 45 Minuten -->
+                <div class="soft-card bg-cream-light border border-sand/80 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-cream-card text-cocoa text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-xl">
+                                Kurz & knackig
+                            </span>
+                            <span class="text-xs font-semibold text-cocoa-muted">45 Min.</span>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-bold text-4xl text-cocoa">15,00 €</span>
+                                <span class="text-sm text-cocoa-muted">/ Einheit</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-cocoa mt-2">45 Minuten Fokus</h3>
+                        </div>
+                        <p class="text-sm text-cocoa-muted leading-relaxed">
+                            Ideal für gezielte Fragen, Hausaufgaben-Check, Vokabel-Training und schnelle Aha-Momente zwischendurch.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <button type="button" onclick="selectDurationAndScroll('45')" class="w-full py-3 px-4 rounded-2xl bg-cream-card hover:bg-sand text-cocoa font-semibold text-sm transition-colors">
+                            45 Min. auswählen
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 60 Minuten (Beliebt) -->
+                <div class="soft-card bg-cream-light border-2 border-cocoa rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-cocoa text-cream-light text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-xl">
+                                ♥ Am beliebtesten
+                            </span>
+                            <span class="text-xs font-semibold text-cocoa-muted">60 Min.</span>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-bold text-4xl text-cocoa">20,00 €</span>
+                                <span class="text-sm text-cocoa-muted">/ Einheit</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-cocoa mt-2">60 Minuten Standard</h3>
+                        </div>
+                        <p class="text-sm text-cocoa-muted leading-relaxed">
+                            Perfekt, um ganz entspannt ins Thema einzusteigen, gemeinsam Übungsaufgaben zu rechnen und Zusammenhänge wirklich zu verstehen.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <button type="button" onclick="selectDurationAndScroll('60')" class="w-full py-3 px-4 rounded-2xl bg-cocoa hover:bg-cocoa-dark text-cream-light font-semibold text-sm transition-colors">
+                            60 Min. auswählen
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 90 Minuten (Tagesmaximum) -->
+                <div class="soft-card bg-cream-light border border-sand/80 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-blush-box text-cocoa text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-xl">
+                                Tagesmaximum
+                            </span>
+                            <span class="text-xs font-semibold text-cocoa-muted">90 Min.</span>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-bold text-4xl text-cocoa">30,00 €</span>
+                                <span class="text-sm text-cocoa-muted">/ Einheit</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-cocoa mt-2">90 Minuten Intensiv</h3>
+                        </div>
+                        <p class="text-sm text-cocoa-muted leading-relaxed">
+                            Maximaler Fokus vor Klassenarbeiten! Höchstens 90 Min. pro Tag buchbar, damit dein Kopf danach frisch bleibt und alles sacken kann.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <button type="button" onclick="selectDurationAndScroll('90')" class="w-full py-3 px-4 rounded-2xl bg-cream-card hover:bg-sand text-cocoa font-semibold text-sm transition-colors">
+                            90 Min. auswählen
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Persönlicher Hinweis im zarten Rosa-Kasten (wie auf der Rechnung) -->
+            <div class="bg-blush-box rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3">
+                    <span class="text-cocoa text-xl mt-0.5">♥</span>
+                    <p class="text-sm sm:text-base text-cocoa">
+                        <strong>Fair & transparent:</strong> Kein Abo, keine Mindestlaufzeit, keine versteckten Kosten. Wir schauen einfach ganz locker, was du gerade brauchst!
+                    </p>
+                </div>
+                <span class="font-hand text-xl text-cocoa-muted shrink-0">Kein Druck!</span>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. INTERAKTIVER STUNDEN-RECHNER & ANFRAGE-FORMULAR
+             (Im Stil der persönlichen Grußbox unten auf der Rechnung)
+        =========================================== -->
+        <section id="anfrage" class="scroll-mt-24">
+            <div class="bg-blush-box border border-blush-petal/50 rounded-3xl p-6 sm:p-10 md:p-12">
+                <div class="max-w-3xl mx-auto space-y-8">
+                    
+                    <!-- Kopfbereich des Formulars -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-cocoa-muted">
+                                UNVERBINDLICHE ANFRAGE
+                            </span>
+                            <svg class="w-7 h-7" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                                <g fill="#DCA3A3">
+                                    <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(0 50 50)"/>
+                                    <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(72 50 50)"/>
+                                    <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(144 50 50)"/>
+                                    <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(216 50 50)"/>
+                                    <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(288 50 50)"/>
+                                </g>
+                                <circle cx="50" cy="50" r="11" fill="#E8C587"/>
+                            </svg>
+                        </div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-cocoa">
+                            Lass uns gemeinsam starten!
+                        </h2>
+                        <p class="text-cocoa-muted text-sm sm:text-base">
+                            Wähle einfach dein Fach, deine Klasse und die gewünschte Dauer aus. Ich melde mich ganz bald bei dir oder deinen Eltern zurück!
+                        </p>
+                    </div>
+
+                    <!-- Interaktives Formular -->
+                    <form id="bookingForm" class="space-y-6">
+                        
+                        <!-- Fach Auswahl -->
+                        <div class="space-y-2.5">
+                            <label class="block text-sm font-bold text-cocoa">1. Welches Fach wollen wir rocken?</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div>
+                                    <input type="radio" name="subject" id="sub-englisch" value="Englisch" class="subject-radio sr-only" checked>
+                                    <label for="sub-englisch" class="block text-center py-3 px-3 rounded-2xl bg-cream-light border border-sand font-semibold text-sm text-cocoa cursor-pointer transition-all hover:border-cocoa">
+                                        Englisch
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="subject" id="sub-deutsch" value="Deutsch" class="subject-radio sr-only">
+                                    <label for="sub-deutsch" class="block text-center py-3 px-3 rounded-2xl bg-cream-light border border-sand font-semibold text-sm text-cocoa cursor-pointer transition-all hover:border-cocoa">
+                                        Deutsch
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="subject" id="sub-mathe" value="Mathe" class="subject-radio sr-only">
+                                    <label for="sub-mathe" class="block text-center py-3 px-3 rounded-2xl bg-cream-light border border-sand font-semibold text-sm text-cocoa cursor-pointer transition-all hover:border-cocoa">
+                                        Mathe
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dauer Auswahl (mit Live-Preisberechnung) -->
+                        <div class="space-y-2.5">
+                            <label class="block text-sm font-bold text-cocoa">2. Wie lange sollen wir lernen? (max. 90 Min. / Tag)</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <input type="radio" name="duration" id="dur-45" value="45" data-price="15,00 €" class="duration-radio sr-only">
+                                    <label for="dur-45" class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl bg-cream-light border border-sand cursor-pointer transition-all hover:border-cocoa">
+                                        <span class="font-bold text-base">45 Minuten</span>
+                                        <span class="text-xs opacity-80">15,00 €</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="duration" id="dur-60" value="60" data-price="20,00 €" class="duration-radio sr-only" checked>
+                                    <label for="dur-60" class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl bg-cream-light border border-sand cursor-pointer transition-all hover:border-cocoa">
+                                        <span class="font-bold text-base">60 Minuten</span>
+                                        <span class="text-xs opacity-80">20,00 € · Beliebt</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="duration" id="dur-90" value="90" data-price="30,00 €" class="duration-radio sr-only">
+                                    <label for="dur-90" class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl bg-cream-light border border-sand cursor-pointer transition-all hover:border-cocoa">
+                                        <span class="font-bold text-base">90 Minuten</span>
+                                        <span class="text-xs opacity-80">30,00 € · Maximum</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Name, Klasse & Kontakt -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label for="studentName" class="block text-sm font-bold text-cocoa">Name (Schüler/in oder Elternteil) *</label>
+                                <input type="text" id="studentName" required placeholder="z.B. Max oder Familie Mustermann"
+                                    class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa placeholder-cocoa-muted/60 focus:outline-none focus:border-cocoa transition-colors">
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="gradeSelect" class="block text-sm font-bold text-cocoa">Klassenstufe (5. – 10. Klasse) *</label>
+                                <select id="gradeSelect" required
+                                    class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa focus:outline-none focus:border-cocoa transition-colors">
+                                    <option value="5. Klasse">5. Klasse</option>
+                                    <option value="6. Klasse">6. Klasse</option>
+                                    <option value="7. Klasse">7. Klasse</option>
+                                    <option value="8. Klasse" selected>8. Klasse</option>
+                                    <option value="9. Klasse">9. Klasse</option>
+                                    <option value="10. Klasse">10. Klasse</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label for="contactEmail" class="block text-sm font-bold text-cocoa">E-Mail oder Telefonnummer *</label>
+                                <input type="text" id="contactEmail" required placeholder="Für deinen Teams-Link & Rückmeldung"
+                                    class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa placeholder-cocoa-muted/60 focus:outline-none focus:border-cocoa transition-colors">
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="preferredTime" class="block text-sm font-bold text-cocoa">Wunschtag / Uhrzeit (optional)</label>
+                                <input type="text" id="preferredTime" placeholder="z.B. Montag ab 16:00 Uhr"
+                                    class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa placeholder-cocoa-muted/60 focus:outline-none focus:border-cocoa transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Optionale Nachricht -->
+                        <div class="space-y-1.5">
+                            <label for="messageNote" class="block text-sm font-bold text-cocoa">Worum geht's genau? (optional)</label>
+                            <textarea id="messageNote" rows="3" placeholder="Erzähl mir gerne kurz, welches Thema gerade dran ist oder wann die nächste Klassenarbeit ansteht..."
+                                class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa placeholder-cocoa-muted/60 focus:outline-none focus:border-cocoa transition-colors"></textarea>
+                        </div>
+
+                        <!-- Live-Preisvorschau EXAKT im Stil der Rechnungs-Gesamtbetrag-Zeile -->
+                        <div class="bg-sand rounded-2xl px-5 py-4 flex items-center justify-between">
+                            <div>
+                                <span class="block text-xs font-bold uppercase tracking-wider text-cocoa-muted">Deine Auswahl</span>
+                                <span id="summaryText" class="text-sm font-semibold text-cocoa">Nachhilfe Englisch, 8. Klasse · 60 Min.</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-bold uppercase tracking-wider text-cocoa-muted">Gesamtbetrag</span>
+                                <span id="livePrice" class="font-display font-bold text-2xl text-cocoa">20,00 €</span>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button & Handschriftliche Grußzeile -->
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-cocoa text-xl">♥</span>
+                                <span class="font-hand text-2xl font-bold text-cocoa">Alles Liebe, Siyona</span>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-cocoa hover:bg-cocoa-dark text-cream-light font-semibold px-8 py-4 rounded-2xl transition-all active:scale-95">
+                                <span>Nachricht unverbindlich absenden</span>
+                                <span aria-hidden="true">✨</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="border-t border-sand/70 bg-cream-light/60 py-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-2">
+                <span class="text-cocoa text-lg">♥</span>
+                <span class="font-hand text-2xl font-bold text-cocoa">Alles Liebe, Siyona</span>
+                <span class="text-sm text-cocoa-muted">– Online-Nachhilfe für Klasse 5–10</span>
+            </div>
+            <div class="flex items-center gap-5 text-xs font-semibold text-cocoa-muted">
+                <button type="button" onclick="openLegalModal('impressum')" class="hover:text-cocoa transition-colors">Impressum</button>
+                <button type="button" onclick="openLegalModal('datenschutz')" class="hover:text-cocoa transition-colors">Datenschutz</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         BESTÄTIGUNGS-MODAL (statt alert())
+    =========================================== -->
+    <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa-dark/40 backdrop-blur-xs">
+        <div class="bg-cream-light border-2 border-sand rounded-3xl max-w-md w-full p-6 sm:p-8 text-center space-y-5 relative">
+            <!-- Blüte oben -->
+            <div class="w-16 h-16 mx-auto">
+                <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+                    <g fill="#E5A9A9">
+                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(0 50 50)"/>
+                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(72 50 50)"/>
+                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(144 50 50)"/>
+                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(216 50 50)"/>
+                        <ellipse cx="50" cy="24" rx="13" ry="20" transform="rotate(288 50 50)"/>
+                    </g>
+                    <circle cx="50" cy="50" r="11" fill="#E8C587"/>
+                </svg>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-cocoa">
+                    Yay, deine Nachricht ist raus!
+                </h3>
+                <p id="modalSummary" class="text-sm text-cocoa-muted leading-relaxed">
+                    Danke für dein Vertrauen! Ich schaue mir deine Anfrage direkt an und melde mich ganz bald bei dir.
+                </p>
+            </div>
+
+            <div class="bg-blush-box rounded-2xl p-4">
+                <p class="font-hand text-2xl font-bold text-cocoa">
+                    ♥ Alles Liebe, Siyona
+                </p>
+            </div>
+
+            <button type="button" onclick="closeModal('confirmationModal')" class="w-full py-3 px-6 rounded-2xl bg-cocoa hover:bg-cocoa-dark text-cream-light font-semibold text-sm transition-colors">
+                Alles klar, danke!
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         RECHTLICHES MODAL (Impressum / Datenschutz)
+    =========================================== -->
+    <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa-dark/40 backdrop-blur-xs">
+        <div class="bg-cream-light border border-sand rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between border-b border-sand pb-3">
+                <h3 id="legalTitle" class="font-display font-bold text-2xl text-cocoa">Impressum</h3>
+                <button type="button" onclick="closeModal('legalModal')" class="p-2 rounded-xl bg-cream-card text-cocoa hover:bg-sand">
+                    ✕
+                </button>
+            </div>
+            <div id="legalContent" class="text-sm text-cocoa-muted space-y-2 leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
+                <!-- Inhalt wird per JS eingefügt -->
+            </div>
+            <div class="pt-2">
+                <button type="button" onclick="closeModal('legalModal')" class="w-full py-2.5 px-4 rounded-2xl bg-sand text-cocoa font-semibold text-sm">
+                    Schließen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIK
+    =========================================== -->
+    <script>
+        // Mobile Menü Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Live-Preisrechner & Auswahl-Zusammenfassung aktualisieren
+        const subjectRadios = document.querySelectorAll('input[name="subject"]');
+        const durationRadios = document.querySelectorAll('input[name="duration"]');
+        const gradeSelect = document.getElementById('gradeSelect');
+        const summaryText = document.getElementById('summaryText');
+        const livePrice = document.getElementById('livePrice');
+
+        function updateCalculator() {
+            const selectedSubject = document.querySelector('input[name="subject"]:checked').value;
+            const selectedDurationEl = document.querySelector('input[name="duration"]:checked');
+            const durationMins = selectedDurationEl.value;
+            const priceFormatted = selectedDurationEl.getAttribute('data-price');
+            const grade = gradeSelect.value;
+
+            summaryText.textContent = `Nachhilfe ${selectedSubject}, ${grade} · ${durationMins} Min.`;
+            livePrice.textContent = priceFormatted;
+        }
+
+        subjectRadios.forEach(r => r.addEventListener('change', updateCalculator));
+        durationRadios.forEach(r => r.addEventListener('change', updateCalculator));
+        gradeSelect.addEventListener('change', updateCalculator);
+
+        // Klick auf Preiskarte -> wählt Dauer im Formular vor & scrollt hin
+        function selectDurationAndScroll(mins) {
+            const targetRadio = document.getElementById(`dur-${mins}`);
+            if (targetRadio) {
+                targetRadio.checked = true;
+                updateCalculator();
+            }
+            document.getElementById('anfrage').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Formular Absenden (freundliches Modal ohne alert())
+        const bookingForm = document.getElementById('bookingForm');
+        const confirmationModal = document.getElementById('confirmationModal');
+        const modalSummary = document.getElementById('modalSummary');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('studentName').value.trim();
+            const subject = document.querySelector('input[name="subject"]:checked').value;
+            const duration = document.querySelector('input[name="duration"]:checked').value;
+            const grade = gradeSelect.value;
+
+            modalSummary.innerHTML = `Danke für dein Vertrauen, <strong class="text-cocoa">${name}</strong>! Deine Anfrage für <strong class="text-cocoa">${subject} (${grade}, ${duration} Min.)</strong> ist angekommen. Ich melde mich ganz bald bei dir!`;
+            
+            confirmationModal.classList.remove('hidden');
+            confirmationModal.classList.add('flex');
+            bookingForm.reset();
+            updateCalculator();
+        });
+
+        // Impressum & Datenschutz Modal
+        const legalModal = document.getElementById('legalModal');
+        const legalTitle = document.getElementById('legalTitle');
+        const legalContent = document.getElementById('legalContent');
+
+        function openLegalModal(type) {
+            if (type === 'impressum') {
+                legalTitle.textContent = 'Impressum';
+                legalContent.innerHTML = `
+                    <p><strong>Angaben gemäß § 5 TMG:</strong></p>
+                    <p>Siyona Nachhilfe<br>Online-Einzelnachhilfe für Klasse 5–10</p>
+                    <p><strong>Hinweis zur Umsatzsteuer:</strong><br>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
+                    <p class="text-xs pt-2 opacity-80">Hinweis: Bitte vor Veröffentlichung der Webseite vollständige Anschrift und Kontaktdaten ergänzen.</p>
+                `;
+            } else {
+                legalTitle.textContent = 'Datenschutz';
+                legalContent.innerHTML = `
+                    <p><strong>Datenschutz auf einen Blick:</strong></p>
+                    <p>Deine eingegebenen Daten im Anfrageformular (Name, Klassenstufe, Kontaktmöglichkeit und Nachricht) werden ausschließlich zur Bearbeitung deiner Nachhilfe-Anfrage und zur Zusendung des Microsoft-Teams-Besprechungslinks verwendet.</p>
+                    <p>Es erfolgt keine Weitergabe deiner Daten an Dritte zu Werbezwecken.</p>
+                `;
+            }
+            legalModal.classList.remove('hidden');
+            legalModal.classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            const el = document.getElementById(modalId);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // Schließen bei Klick außerhalb des Modals
+        window.addEventListener('click', (e) => {
+            if (e.target === confirmationModal) closeModal('confirmationModal');
+            if (e.target === legalModal) closeModal('legalModal');
+        });
+    </script>
+</body>
+</html>
