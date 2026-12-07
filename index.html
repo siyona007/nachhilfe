@@ -580,26 +580,29 @@
                     </div>
 
                     <!-- Interaktives Formular -->
-                    <form id="bookingForm" class="space-y-6">
+                    <form id="bookingForm" action="https://formspree.io/f/xaeolddk" method="POST" class="space-y-6">
+                        <!-- Versteckte Felder für saubere Formspree-E-Mail-Übersicht -->
+                        <input type="hidden" name="_subject" id="formSubject" value="Neue Nachhilfe-Anfrage: Englisch (8. Klasse)">
+                        <input type="hidden" name="gesamtpreis" id="hiddenTotalPrice" value="20,00 €">
                         
                         <!-- Fach Auswahl -->
                         <div class="space-y-2.5">
                             <label class="block text-sm font-bold text-cocoa">1. Welches Fach wollen wir rocken?</label>
                             <div class="grid grid-cols-3 gap-3">
                                 <div>
-                                    <input type="radio" name="subject" id="sub-englisch" value="Englisch" class="subject-radio sr-only" checked>
+                                    <input type="radio" name="fach" id="sub-englisch" value="Englisch" class="subject-radio sr-only" checked>
                                     <label for="sub-englisch" class="block text-center py-3 px-3 rounded-2xl bg-cream-light border border-sand font-semibold text-sm text-cocoa cursor-pointer transition-all hover:border-cocoa">
                                         Englisch
                                     </label>
                                 </div>
                                 <div>
-                                    <input type="radio" name="subject" id="sub-deutsch" value="Deutsch" class="subject-radio sr-only">
+                                    <input type="radio" name="fach" id="sub-deutsch" value="Deutsch" class="subject-radio sr-only">
                                     <label for="sub-deutsch" class="block text-center py-3 px-3 rounded-2xl bg-cream-light border border-sand font-semibold text-sm text-cocoa cursor-pointer transition-all hover:border-cocoa">
                                         Deutsch
                                     </label>
                                 </div>
                                 <div>
-                                    <input type="radio" name="subject" id="sub-mathe" value="Mathe" class="subject-radio sr-only">
+                                    <input type="radio" name="fach" id="sub-mathe" value="Mathe" class="subject-radio sr-only">
                                     <label for="sub-mathe" class="block text-center py-3 px-3 rounded-2xl bg-cream-light border border-sand font-semibold text-sm text-cocoa cursor-pointer transition-all hover:border-cocoa">
                                         Mathe
                                     </label>
@@ -612,21 +615,21 @@
                             <label class="block text-sm font-bold text-cocoa">2. Wie lange sollen wir lernen? (max. 90 Min. / Tag)</label>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div>
-                                    <input type="radio" name="duration" id="dur-45" value="45" data-price="15,00 €" class="duration-radio sr-only">
+                                    <input type="radio" name="dauer" id="dur-45" value="45 Minuten (15,00 €)" data-mins="45" data-price="15,00 €" class="duration-radio sr-only">
                                     <label for="dur-45" class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl bg-cream-light border border-sand cursor-pointer transition-all hover:border-cocoa">
                                         <span class="font-bold text-base">45 Minuten</span>
                                         <span class="text-xs opacity-80">15,00 €</span>
                                     </label>
                                 </div>
                                 <div>
-                                    <input type="radio" name="duration" id="dur-60" value="60" data-price="20,00 €" class="duration-radio sr-only" checked>
+                                    <input type="radio" name="dauer" id="dur-60" value="60 Minuten (20,00 €)" data-mins="60" data-price="20,00 €" class="duration-radio sr-only" checked>
                                     <label for="dur-60" class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl bg-cream-light border border-sand cursor-pointer transition-all hover:border-cocoa">
                                         <span class="font-bold text-base">60 Minuten</span>
                                         <span class="text-xs opacity-80">20,00 € · Beliebt</span>
                                     </label>
                                 </div>
                                 <div>
-                                    <input type="radio" name="duration" id="dur-90" value="90" data-price="30,00 €" class="duration-radio sr-only">
+                                    <input type="radio" name="dauer" id="dur-90" value="90 Minuten (30,00 €)" data-mins="90" data-price="30,00 €" class="duration-radio sr-only">
                                     <label for="dur-90" class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl bg-cream-light border border-sand cursor-pointer transition-all hover:border-cocoa">
                                         <span class="font-bold text-base">90 Minuten</span>
                                         <span class="text-xs opacity-80">30,00 € · Maximum</span>
@@ -639,13 +642,13 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="space-y-1.5">
                                 <label for="studentName" class="block text-sm font-bold text-cocoa">Name (Schüler/in oder Elternteil) *</label>
-                                <input type="text" id="studentName" required placeholder="z.B. Max oder Familie Mustermann"
+                                <input type="text" id="studentName" name="name" required placeholder="z.B. Max oder Familie Mustermann"
                                     class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa placeholder-cocoa-muted/60 focus:outline-none focus:border-cocoa transition-colors">
                             </div>
 
                             <div class="space-y-1.5">
                                 <label for="gradeSelect" class="block text-sm font-bold text-cocoa">Klassenstufe (5. – 10. Klasse) *</label>
-                                <select id="gradeSelect" required
+                                <select id="gradeSelect" name="klasse" required
                                     class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa focus:outline-none focus:border-cocoa transition-colors">
                                     <option value="5. Klasse">5. Klasse</option>
                                     <option value="6. Klasse">6. Klasse</option>
@@ -659,14 +662,14 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="space-y-1.5">
-                                <label for="contactEmail" class="block text-sm font-bold text-cocoa">E-Mail oder Telefonnummer *</label>
-                                <input type="text" id="contactEmail" required placeholder="Für deinen Teams-Link & Rückmeldung"
+                                <label for="contactEmail" class="block text-sm font-bold text-cocoa">E-Mail-Adresse (für Rückmeldung & Teams-Link) *</label>
+                                <input type="email" id="contactEmail" name="email" required placeholder="name@beispiel.de"
                                     class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa placeholder-cocoa-muted/60 focus:outline-none focus:border-cocoa transition-colors">
                             </div>
 
                             <div class="space-y-1.5">
-                                <label for="preferredTime" class="block text-sm font-bold text-cocoa">Wunschtag / Uhrzeit (optional)</label>
-                                <input type="text" id="preferredTime" placeholder="z.B. Montag ab 16:00 Uhr"
+                                <label for="preferredTime" class="block text-sm font-bold text-cocoa">Wunschtag / Uhrzeit & Telefon (optional)</label>
+                                <input type="text" id="preferredTime" name="wunschtermin" placeholder="z.B. Montag ab 16:00 Uhr"
                                     class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa placeholder-cocoa-muted/60 focus:outline-none focus:border-cocoa transition-colors">
                             </div>
                         </div>
@@ -674,7 +677,7 @@
                         <!-- Optionale Nachricht -->
                         <div class="space-y-1.5">
                             <label for="messageNote" class="block text-sm font-bold text-cocoa">Worum geht's genau? (optional)</label>
-                            <textarea id="messageNote" rows="3" placeholder="Erzähl mir gerne kurz, welches Thema gerade dran ist oder wann die nächste Klassenarbeit ansteht..."
+                            <textarea id="messageNote" name="nachricht" rows="3" placeholder="Erzähl mir gerne kurz, welches Thema gerade dran ist oder wann die nächste Klassenarbeit ansteht..."
                                 class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa placeholder-cocoa-muted/60 focus:outline-none focus:border-cocoa transition-colors"></textarea>
                         </div>
 
@@ -690,15 +693,20 @@
                             </div>
                         </div>
 
+                        <!-- Fehler-Hinweisbox (falls beim Senden etwas schiefgeht) -->
+                        <div id="formErrorBox" class="hidden bg-cream-light border-2 border-blush-petal rounded-2xl p-4 text-sm text-cocoa">
+                            <p id="formErrorText" class="font-semibold">Hoppla, da ist beim Senden gerade etwas schiefgelaufen. Bitte prüfe kurz deine Internetverbindung oder versuche es gleich nochmal!</p>
+                        </div>
+
                         <!-- Submit Button & Handschriftliche Grußzeile -->
                         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                             <div class="flex items-center gap-2">
                                 <span class="text-cocoa text-xl">♥</span>
                                 <span class="font-hand text-2xl font-bold text-cocoa">Alles Liebe, Siyona</span>
                             </div>
-                            <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-cocoa hover:bg-cocoa-dark text-cream-light font-semibold px-8 py-4 rounded-2xl transition-all active:scale-95">
-                                <span>Nachricht unverbindlich absenden</span>
-                                <span aria-hidden="true">✨</span>
+                            <button type="submit" id="submitBtn" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-cocoa hover:bg-cocoa-dark disabled:opacity-60 disabled:cursor-not-allowed text-cream-light font-semibold px-8 py-4 rounded-2xl transition-all active:scale-95">
+                                <span id="submitBtnText">Nachricht unverbindlich absenden</span>
+                                <span id="submitBtnIcon" aria-hidden="true">✨</span>
                             </button>
                         </div>
                     </form>
@@ -807,21 +815,25 @@
         });
 
         // Live-Preisrechner & Auswahl-Zusammenfassung aktualisieren
-        const subjectRadios = document.querySelectorAll('input[name="subject"]');
-        const durationRadios = document.querySelectorAll('input[name="duration"]');
+        const subjectRadios = document.querySelectorAll('input[name="fach"]');
+        const durationRadios = document.querySelectorAll('input[name="dauer"]');
         const gradeSelect = document.getElementById('gradeSelect');
         const summaryText = document.getElementById('summaryText');
         const livePrice = document.getElementById('livePrice');
+        const hiddenTotalPrice = document.getElementById('hiddenTotalPrice');
+        const formSubject = document.getElementById('formSubject');
 
         function updateCalculator() {
-            const selectedSubject = document.querySelector('input[name="subject"]:checked').value;
-            const selectedDurationEl = document.querySelector('input[name="duration"]:checked');
-            const durationMins = selectedDurationEl.value;
+            const selectedSubject = document.querySelector('input[name="fach"]:checked').value;
+            const selectedDurationEl = document.querySelector('input[name="dauer"]:checked');
+            const durationMins = selectedDurationEl.getAttribute('data-mins');
             const priceFormatted = selectedDurationEl.getAttribute('data-price');
             const grade = gradeSelect.value;
 
             summaryText.textContent = `Nachhilfe ${selectedSubject}, ${grade} · ${durationMins} Min.`;
             livePrice.textContent = priceFormatted;
+            hiddenTotalPrice.value = priceFormatted;
+            formSubject.value = `Neue Nachhilfe-Anfrage: ${selectedSubject} (${grade}, ${durationMins} Min.)`;
         }
 
         subjectRadios.forEach(r => r.addEventListener('change', updateCalculator));
@@ -838,24 +850,66 @@
             document.getElementById('anfrage').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Formular Absenden (freundliches Modal ohne alert())
+        // Formular Absenden via Formspree AJAX (fetch mit Accept: application/json)
         const bookingForm = document.getElementById('bookingForm');
         const confirmationModal = document.getElementById('confirmationModal');
         const modalSummary = document.getElementById('modalSummary');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitBtnText = document.getElementById('submitBtnText');
+        const submitBtnIcon = document.getElementById('submitBtnIcon');
+        const formErrorBox = document.getElementById('formErrorBox');
+        const formErrorText = document.getElementById('formErrorText');
 
-        bookingForm.addEventListener('submit', (e) => {
+        bookingForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            formErrorBox.classList.add('hidden');
+
             const name = document.getElementById('studentName').value.trim();
-            const subject = document.querySelector('input[name="subject"]:checked').value;
-            const duration = document.querySelector('input[name="duration"]:checked').value;
+            const subject = document.querySelector('input[name="fach"]:checked').value;
+            const selectedDurationEl = document.querySelector('input[name="dauer"]:checked');
+            const durationMins = selectedDurationEl.getAttribute('data-mins');
             const grade = gradeSelect.value;
 
-            modalSummary.innerHTML = `Danke für dein Vertrauen, <strong class="text-cocoa">${name}</strong>! Deine Anfrage für <strong class="text-cocoa">${subject} (${grade}, ${duration} Min.)</strong> ist angekommen. Ich melde mich ganz bald bei dir!`;
-            
-            confirmationModal.classList.remove('hidden');
-            confirmationModal.classList.add('flex');
-            bookingForm.reset();
-            updateCalculator();
+            // Ladezustand aktivieren
+            submitBtn.disabled = true;
+            submitBtnText.textContent = 'Wird gesendet...';
+            submitBtnIcon.textContent = '⏳';
+
+            try {
+                const formData = new FormData(bookingForm);
+                const response = await fetch(bookingForm.action, {
+                    method: bookingForm.method,
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    modalSummary.innerHTML = `Danke für dein Vertrauen, <strong class="text-cocoa">${name}</strong>! Deine Anfrage für <strong class="text-cocoa">${subject} (${grade}, ${durationMins} Min.)</strong> wurde erfolgreich abgeschickt. Ich melde mich ganz bald bei dir!`;
+                    
+                    confirmationModal.classList.remove('hidden');
+                    confirmationModal.classList.add('flex');
+                    bookingForm.reset();
+                    updateCalculator();
+                } else {
+                    const data = await response.json().catch(() => ({}));
+                    if (data && data.errors) {
+                        formErrorText.textContent = data.errors.map(err => err.message).join(', ');
+                    } else {
+                        formErrorText.textContent = 'Hoppla, beim Absenden an Formspree ist ein Problem aufgetreten. Bitte versuche es gleich noch einmal!';
+                    }
+                    formErrorBox.classList.remove('hidden');
+                }
+            } catch (error) {
+                formErrorText.textContent = 'Verbindungsfehler – bitte prüfe kurz deine Internetverbindung und versuche es erneut.';
+                formErrorBox.classList.remove('hidden');
+            } finally {
+                // Button wieder zurücksetzen
+                submitBtn.disabled = false;
+                submitBtnText.textContent = 'Nachricht unverbindlich absenden';
+                submitBtnIcon.textContent = '✨';
+            }
         });
 
         // Impressum & Datenschutz Modal
