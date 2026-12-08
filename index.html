@@ -958,7 +958,7 @@
             }
         });
 
-        // Impressum & Datenschutz Modal
+// Impressum & Datenschutz Modal
         const legalModal = document.getElementById('legalModal');
         const legalTitle = document.getElementById('legalTitle');
         const legalContent = document.getElementById('legalContent');
@@ -967,16 +967,27 @@
             if (type === 'impressum') {
                 legalTitle.textContent = 'Impressum';
                 legalContent.innerHTML = `
-                    <p><strong>Angaben gemäß § 5 TMG:</strong></p>
-                    <p>Siyona Nachhilfe<br>Online-Einzelnachhilfe für Klasse 5–10</p>
-                    <p><strong>Hinweis zur Umsatzsteuer:</strong><br>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
-                    <p class="text-xs pt-2 opacity-80">Hinweis: Bitte vor Veröffentlichung der Webseite vollständige Anschrift und Kontaktdaten ergänzen.</p>
+                    <p><strong>Angaben gemäß § 5 DDG:</strong></p>
+                    <p>
+                        Siyona Wongkongkaew<br>
+                        Ketziner Str. 100<br>
+                        14476 Potsdam<br>
+                        Deutschland
+                    </p>
+                    <p>
+                        <strong>Kontakt:</strong><br>
+                        E-Mail: <a href="mailto:deine-email@beispiel.de" class="underline">deine-email@beispiel.de</a>
+                    </p>
+                    <p>
+                        <strong>Hinweis zur Umsatzsteuer:</strong><br>
+                        Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).
+                    </p>
                 `;
             } else {
                 legalTitle.textContent = 'Datenschutz';
                 legalContent.innerHTML = `
                     <p><strong>Datenschutz auf einen Blick:</strong></p>
-                    <p>Deine eingegebenen Daten im Anfrageformular (Name, Klassenstufe, Kontaktmöglichkeit und Nachricht) werden ausschließlich zur Bearbeitung deiner Nachhilfe-Anfrage und zur Zusendung des Microsoft-Teams-Besprechungslinks verwendet.</p>
+                    <p>Deine eingegebenen Daten im Anfrageformular (Name, E-Mail-Adresse, Klassenstufe, Fach, Wunschtermin und Nachricht) werden über den Dienst <strong>Formspree</strong> an mich übermittelt und ausschließlich zur Bearbeitung deiner Nachhilfe-Anfrage sowie zur Zusendung des Microsoft-Teams-Besprechungslinks verwendet.</p>
                     <p>Es erfolgt keine Weitergabe deiner Daten an Dritte zu Werbezwecken.</p>
                 `;
             }
