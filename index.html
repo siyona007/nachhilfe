@@ -86,7 +86,8 @@
         }
 
         /* Custom Radio-Buttons im Rechnungs-Look */
-        .duration-radio:checked + label {
+        .duration-radio:checked + label,
+        .mode-radio:checked + label {
             background-color: #E8D9C5;
             border-color: #5C3D2E;
             color: #4A3022;
@@ -95,6 +96,11 @@
             background-color: #5C3D2E;
             color: #FAF7F2;
             border-color: #5C3D2E;
+        }
+        .subject-radio:disabled + label,
+        .mode-radio:disabled + label {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         /* Süßer Schwebender Back-to-Top Button */
@@ -198,13 +204,13 @@
             <!-- Rechnungs-Metazeile oben (wie auf der Vorlage) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-8 text-center">
                 <div class="bg-cream-card rounded-xl py-2 px-3 text-xs font-semibold tracking-wide text-cocoa-muted">
-                    KLASSE 5 BIS 10
+                    GRUNDSCHULE BIS KLASSE 10
                 </div>
                 <div class="bg-sand/70 rounded-xl py-2 px-3 text-xs font-semibold tracking-wide text-cocoa">
-                    ENGLISCH · DEUTSCH · MATHE
+                    ENGLISCH · DEUTSCH · MATHE (BIS KL. 8)
                 </div>
                 <div class="bg-cream-card rounded-xl py-2 px-3 text-xs font-semibold tracking-wide text-cocoa-muted">
-                    100 % ONLINE VIA TEAMS
+                    ONLINE & PRÄSENZ (BIELEFELD)
                 </div>
             </div>
 
@@ -222,7 +228,7 @@
 
                     <!-- ENFP-Fließtext -->
                     <p class="text-base sm:text-lg text-cocoa-muted leading-relaxed">
-                        Schule fühlt sich manchmal an wie ein riesiger Berg aus Vokabeln, Aufsätzen und Mathe-Formeln? Keine Sorge! Wir gehen das Ganze <strong class="font-semibold text-cocoa">locker-flockig an</strong>, wie mit einer Freundin, die dir alles in Ruhe erklärt, dich anfeuert und Schritt für Schritt mit dir durchzieht.
+                        Schule fühlt sich manchmal an wie ein riesiger Berg aus Vokabeln, Aufsätzen und Mathe-Formeln? Keine Sorge! Wir gehen das Ganze <strong class="font-semibold text-cocoa">locker-flockig an</strong>, wie mit einer Freundin, die dir alles in Ruhe erklärt, dich anfeuert und Schritt für Schritt mit dir durchzieht – <strong class="font-semibold text-cocoa">online via Teams</strong> oder <strong class="font-semibold text-cocoa">ab Januar auch in Präsenz in Bielefeld & Umgebung (max. 10 km ab 33615)</strong>.
                     </p>
 
                     <!-- Buttons -->
@@ -300,7 +306,7 @@
                             <div>
                                 <p class="font-bold text-cocoa text-base">Siyona, 21 Jahre</p>
                                 <p class="text-sm text-cocoa-muted">Jura-Studentin & Nachhilfe-Coach</p>
-                                <p class="text-xs text-cocoa-muted mt-0.5">Für Klasse 5 bis 10 · Online</p>
+                                <p class="text-xs text-cocoa-muted mt-0.5">Grundschule bis Kl. 10 · Online & Bielefeld</p>
                             </div>
                         </div>
                     </div>
@@ -332,10 +338,10 @@
                             Lernen fällt so viel leichter, wenn man sich dabei wohlfühlt.
                         </h3>
                         <p class="text-cocoa-muted leading-relaxed">
-                            Ich bin <strong class="text-cocoa font-semibold">21 Jahre alt, studiere Jura</strong> und weiß aus eigener Erfahrung ganz genau, wie überwältigend Prüfungsstoff, Hausaufgaben und Leistungsdruck manchmal sein können. Genau deshalb möchte ich neben dem Studium Kindern und Jugendlichen von der <strong class="text-cocoa font-semibold">5. bis zur 10. Klasse</strong> helfen, ihre ganz persönlichen Traumnoten zu schreiben!
+                            Ich bin <strong class="text-cocoa font-semibold">21 Jahre alt, studiere Jura</strong> und weiß aus eigener Erfahrung ganz genau, wie überwältigend Prüfungsstoff, Hausaufgaben und Leistungsdruck manchmal sein können. Genau deshalb möchte ich neben dem Studium Kindern und Jugendlichen von der <strong class="text-cocoa font-semibold">Grundschule bis zur 10. Klasse</strong> helfen, ihre ganz persönlichen Traumnoten zu schreiben!
                         </p>
                         <p class="text-cocoa-muted leading-relaxed">
-                            Mein Geheimrezept? Ich begegne dir nicht wie eine strenge Lehrerin, sondern wie eine <strong class="text-cocoa font-semibold">kluge Freundin aus der Oberstufe</strong>. Wenn du etwas beim ersten oder dritten Mal noch nicht verstehst ist das überhaupt kein Problem! Wir lachen drüber, suchen einen anderen Weg, bis es *Klick* macht, und ziehen das Thema gemeinsam durch.
+                            Mein Geheimrezept? Ich begegne dir nicht wie eine strenge Lehrerin, sondern wie eine <strong class="text-cocoa font-semibold">kluge Freundin aus der Oberstufe</strong>. Wenn du etwas beim ersten oder dritten Mal noch nicht verstehst, ist das überhaupt kein Problem! Wir lachen drüber, suchen einen anderen Weg, bis es <em>Klick</em> macht, und ziehen das Thema gemeinsam durch.
                         </p>
                     </div>
 
@@ -359,12 +365,12 @@
         <section id="faecher-ablauf" class="scroll-mt-24 space-y-10">
             <!-- Sektions-Header -->
             <div class="text-center max-w-2xl mx-auto space-y-2">
-                <p class="font-hand text-2xl text-cocoa-muted">Alle Hauptfächer · Klasse 5–10</p>
+                <p class="font-hand text-2xl text-cocoa-muted">Grundschule (nur in Präsenz) & Klasse 5–10</p>
                 <h2 class="font-display font-bold text-3xl sm:text-4xl text-cocoa">
                     Wobei ich dich unterstütze
                 </h2>
                 <p class="text-cocoa-muted text-sm sm:text-base">
-                    Egal ob Hausaufgaben-Chaos, Vokabeltest oder die nächste große Klassenarbeit, wir machen dich fit in allen drei Hauptfächern.
+                    Egal ob Hausaufgaben-Chaos, Vokabeltest oder die nächste große Klassenarbeit – wir machen dich fit in den drei Hauptfächern. Für Grundschulkinder biete ich die Nachhilfe bewusst <strong>nur in Präsenz</strong> an, weil das gemeinsame Lernen am Tisch einfach deutlich effektiver ist.
                 </p>
             </div>
 
@@ -372,8 +378,11 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <!-- Englisch -->
                 <div class="soft-card bg-cream-light border border-sand/80 rounded-3xl p-6 space-y-3">
-                    <div class="w-11 h-11 rounded-2xl bg-blush-box flex items-center justify-center text-cocoa font-display font-bold text-lg">
-                        EN
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-2xl bg-blush-box flex items-center justify-center text-cocoa font-display font-bold text-lg">
+                            EN
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wide text-cocoa-muted bg-cream-card px-2.5 py-1 rounded-xl">bis Kl. 10</span>
                     </div>
                     <h3 class="font-display font-bold text-xl text-cocoa">Englisch</h3>
                     <p class="text-sm text-cocoa-muted leading-relaxed">
@@ -383,8 +392,11 @@
 
                 <!-- Deutsch -->
                 <div class="soft-card bg-cream-light border border-sand/80 rounded-3xl p-6 space-y-3">
-                    <div class="w-11 h-11 rounded-2xl bg-sand flex items-center justify-center text-cocoa font-display font-bold text-lg">
-                        DE
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-2xl bg-sand flex items-center justify-center text-cocoa font-display font-bold text-lg">
+                            DE
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wide text-cocoa-muted bg-cream-card px-2.5 py-1 rounded-xl">bis Kl. 10</span>
                     </div>
                     <h3 class="font-display font-bold text-xl text-cocoa">Deutsch</h3>
                     <p class="text-sm text-cocoa-muted leading-relaxed">
@@ -394,22 +406,24 @@
 
                 <!-- Mathe -->
                 <div class="soft-card bg-cream-light border border-sand/80 rounded-3xl p-6 space-y-3">
-                    <div class="w-11 h-11 rounded-2xl bg-blush-box flex items-center justify-center text-cocoa font-display font-bold text-lg">
-                        MA
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-2xl bg-blush-box flex items-center justify-center text-cocoa font-display font-bold text-lg">
+                            MA
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wide text-cocoa bg-blush-box px-2.5 py-1 rounded-xl">bis Kl. 8</span>
                     </div>
                     <h3 class="font-display font-bold text-xl text-cocoa">Mathe</h3>
                     <p class="text-sm text-cocoa-muted leading-relaxed">
-                        Formeln und Gleichungen knacken! Wir schauen uns in Ruhe an, warum man etwas so rechnet, statt nur stur auswendig zu lernen.
+                        Formeln und Gleichungen knacken! Wir schauen uns in Ruhe an, warum man etwas so rechnet, statt nur stur auswendig zu lernen. (Aktuell erstmal bis zur 8. Klasse.)
                     </p>
                 </div>
             </div>
 
-            <!-- SO LÄUFT EINE STUNDE AB (Im Rechnungs-Tabellen-Stil) -->
+            <!-- SO LÄUFT UNSERE ONLINE-NACHHILFE AB -->
             <div class="bg-cream-light border border-sand/80 rounded-3xl overflow-hidden">
-                <!-- Tabellen-Kopfzeile wie auf der Rechnung (POS. | ABLAUF | DEIN VORTEIL) -->
                 <div class="bg-sand px-6 py-3.5 grid grid-cols-12 gap-3 text-xs font-bold uppercase tracking-wider text-cocoa">
                     <div class="hidden sm:block sm:col-span-1">SCHRITT</div>
-                    <div class="col-span-12 sm:col-span-7">SO LÄUFT UNSERE NACHHILFE AB</div>
+                    <div class="col-span-12 sm:col-span-7">SO LÄUFT UNSERE ONLINE-NACHHILFE AB</div>
                     <div class="hidden sm:block sm:col-span-4 text-right">DEIN VIBE</div>
                 </div>
 
@@ -463,6 +477,65 @@
                     </div>
                 </div>
             </div>
+
+            <!-- SO LÄUFT UNSERE PRÄSENZ-NACHHILFE AB -->
+            <div class="bg-cream-light border border-sand/80 rounded-3xl overflow-hidden">
+                <div class="bg-blush-box px-6 py-3.5 grid grid-cols-12 gap-3 text-xs font-bold uppercase tracking-wider text-cocoa">
+                    <div class="hidden sm:block sm:col-span-1">SCHRITT</div>
+                    <div class="col-span-12 sm:col-span-7">SO LÄUFT UNSERE PRÄSENZ-NACHHILFE AB (AB JANUAR · BIELEFELD)</div>
+                    <div class="hidden sm:block sm:col-span-4 text-right">DEIN VIBE</div>
+                </div>
+
+                <div class="divide-y divide-sand/60">
+                    <!-- Schritt 1 -->
+                    <div class="px-6 py-5 grid grid-cols-12 items-center gap-3 hover:bg-cream-card/50 transition-colors">
+                        <div class="col-span-2 sm:col-span-1 font-display font-bold text-lg text-cocoa">1</div>
+                        <div class="col-span-10 sm:col-span-7">
+                            <h4 class="font-bold text-cocoa text-base">Ich komme zu euch nach Hause</h4>
+                            <p class="text-sm text-cocoa-muted mt-0.5">
+                                Ab Januar bin ich in Bielefeld & Umgebung (höchstens 10 km Umkreis von 33615 Bielefeld) für euch unterwegs und komme direkt zu euch nach Hause – für die Anfahrt berechne ich pauschal 5,00 €.
+                            </p>
+                        </div>
+                        <div class="col-span-12 sm:col-span-4 sm:text-right">
+                            <span class="inline-block bg-blush-box text-cocoa text-xs font-semibold px-3 py-1.5 rounded-xl">
+                                Kein Fahrstress für euch
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Schritt 2 -->
+                    <div class="px-6 py-5 grid grid-cols-12 items-center gap-3 hover:bg-cream-card/50 transition-colors">
+                        <div class="col-span-2 sm:col-span-1 font-display font-bold text-lg text-cocoa">2</div>
+                        <div class="col-span-10 sm:col-span-7">
+                            <h4 class="font-bold text-cocoa text-base">Erstmal kennenlernen & Unterricht anpassen</h4>
+                            <p class="text-sm text-cocoa-muted mt-0.5">
+                                Wir lernen uns in aller Ruhe kennen und schauen gemeinsam, was dir schon leichtfällt und wo es noch hakt. Daran passe ich den Unterricht ganz individuell an dein Lerntempo an – besonders für Grundschulkinder ist das direkte Miteinander am Tisch ideal.
+                            </p>
+                        </div>
+                        <div class="col-span-12 sm:col-span-4 sm:text-right">
+                            <span class="inline-block bg-cream-card text-cocoa text-xs font-semibold px-3 py-1.5 rounded-xl">
+                                Individuell abgestimmt
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Schritt 3 -->
+                    <div class="px-6 py-5 grid grid-cols-12 items-center gap-3 hover:bg-cream-card/50 transition-colors">
+                        <div class="col-span-2 sm:col-span-1 font-display font-bold text-lg text-cocoa">3</div>
+                        <div class="col-span-10 sm:col-span-7">
+                            <h4 class="font-bold text-cocoa text-base">Gemeinsam den Stoff in aller Ruhe lernen</h4>
+                            <p class="text-sm text-cocoa-muted mt-0.5">
+                                Wir gehen deine Hefte, Hausaufgaben und den aktuellen Schulstoff Schritt für Schritt ohne Zeitdruck durch, bis du dich wirklich sicher fühlst und stolz auf dich sein kannst.
+                            </p>
+                        </div>
+                        <div class="col-span-12 sm:col-span-4 sm:text-right">
+                            <span class="inline-block bg-sand/80 text-cocoa text-xs font-semibold px-3 py-1.5 rounded-xl">
+                                Direkt & persönlich
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- ==========================================
@@ -475,7 +548,7 @@
                     Meine Preise
                 </h2>
                 <p class="text-cocoa-muted text-sm sm:text-base">
-                    Du buchst immer genau so viel, wie du gerade brauchst. Damit der Kopf frisch bleibt, sind pro Tag höchstens 90 Minuten buchbar.
+                    Du buchst immer genau so viel, wie du gerade brauchst. Damit der Kopf frisch bleibt, sind pro Tag höchstens 90 Minuten buchbar. Bei Präsenz-Nachhilfe kommen pauschal <strong>5,00 € Anfahrtskosten</strong> dazu.
                 </p>
             </div>
 
@@ -570,7 +643,7 @@
                     <div class="flex items-start gap-3">
                         <span class="text-cocoa text-xl mt-0.5">♥</span>
                         <p class="text-sm sm:text-base text-cocoa">
-                            <strong>Fair & transparent:</strong> Kein Abo, keine Mindestlaufzeit, keine Vorkasse und keine versteckten Kosten. Wir schauen einfach ganz locker, was du gerade brauchst! Die Preise dienen als Übersicht.
+                            <strong>Fair & transparent:</strong> Kein Abo, keine Mindestlaufzeit, keine Vorkasse und keine versteckten Kosten. Wir schauen einfach ganz locker, was du gerade brauchst! Die Preise dienen als Übersicht. <strong>Bei Präsenz-Nachhilfe (max. 10 km ab 33615 Bielefeld): + 5,00 € Anfahrt.</strong>
                         </p>
                     </div>
                     <span class="font-hand text-xl text-cocoa-muted shrink-0">Kein Druck!</span>
@@ -613,19 +686,40 @@
                             Lass uns gemeinsam starten!
                         </h2>
                         <p class="text-cocoa-muted text-sm sm:text-base">
-                            Wähle einfach dein Fach, deine Klasse und die gewünschte Dauer aus. Ich melde mich ganz bald bei dir oder deinen Eltern zurück!
+                            Wähle einfach dein Fach, deine Klasse, die Unterrichtsform und die gewünschte Dauer aus. Ich melde mich ganz bald bei dir oder deinen Eltern zurück!
                         </p>
                     </div>
 
                     <!-- Interaktives Formular -->
                     <form id="bookingForm" action="https://formspree.io/f/xaeolddk" method="POST" class="space-y-6">
                         <!-- Versteckte Felder für saubere Formspree-E-Mail-Übersicht -->
-                        <input type="hidden" name="_subject" id="formSubject" value="Neue Nachhilfe-Anfrage: Englisch (8. Klasse)">
+                        <input type="hidden" name="_subject" id="formSubject" value="Neue Nachhilfe-Anfrage: Englisch (8. Klasse, Online)">
                         <input type="hidden" name="gesamtpreis" id="hiddenTotalPrice" value="20,00 €">
+
+                        <!-- Unterrichtsform Auswahl (Online vs. Präsenz) -->
+                        <div class="space-y-2.5">
+                            <label class="block text-sm font-bold text-cocoa">1. Wie soll die Nachhilfe stattfinden?</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <input type="radio" name="unterrichtsform" id="mode-online" value="Online via Teams" data-fee="0" class="mode-radio sr-only" checked>
+                                    <label for="mode-online" class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl bg-cream-light border border-sand cursor-pointer transition-all hover:border-cocoa text-center">
+                                        <span class="font-bold text-base">Online via Teams</span>
+                                        <span class="text-xs opacity-80">Keine Anfahrtskosten · ab Kl. 5</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="unterrichtsform" id="mode-praesenz" value="Präsenz (Bielefeld, + 5,00 € Anfahrt)" data-fee="5" class="mode-radio sr-only">
+                                    <label for="mode-praesenz" class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl bg-cream-light border border-sand cursor-pointer transition-all hover:border-cocoa text-center">
+                                        <span class="font-bold text-base">Präsenz bei dir zu Hause</span>
+                                        <span class="text-xs opacity-80">Ab Jan. · max. 10 km um 33615 (+ 5,00 €)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
                         
                         <!-- Fach Auswahl -->
                         <div class="space-y-2.5">
-                            <label class="block text-sm font-bold text-cocoa">1. Welches Fach wollen wir verbessern?</label>
+                            <label class="block text-sm font-bold text-cocoa">2. Welches Fach wollen wir verbessern?</label>
                             <div class="grid grid-cols-3 gap-3">
                                 <div>
                                     <input type="radio" name="fach" id="sub-englisch" value="Englisch" class="subject-radio sr-only" checked>
@@ -641,33 +735,34 @@
                                 </div>
                                 <div>
                                     <input type="radio" name="fach" id="sub-mathe" value="Mathe" class="subject-radio sr-only">
-                                    <label for="sub-mathe" class="block text-center py-3 px-3 rounded-2xl bg-cream-light border border-sand font-semibold text-sm text-cocoa cursor-pointer transition-all hover:border-cocoa">
-                                        Mathe
+                                    <label for="sub-mathe" id="label-mathe" class="block text-center py-3 px-3 rounded-2xl bg-cream-light border border-sand font-semibold text-sm text-cocoa cursor-pointer transition-all hover:border-cocoa">
+                                        Mathe (bis Kl. 8)
                                     </label>
                                 </div>
                             </div>
+                            <p id="ruleHint" class="hidden text-xs font-semibold text-cocoa-muted pt-1"></p>
                         </div>
 
                         <!-- Dauer Auswahl (mit Live-Preisberechnung) -->
                         <div class="space-y-2.5">
-                            <label class="block text-sm font-bold text-cocoa">2. Wie lange sollen wir lernen? (max. 90 Min. / Tag)</label>
+                            <label class="block text-sm font-bold text-cocoa">3. Wie lange sollen wir lernen? (max. 90 Min. / Tag)</label>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div>
-                                    <input type="radio" name="dauer" id="dur-45" value="45 Minuten (15,00 €)" data-mins="45" data-price="15,00 €" class="duration-radio sr-only">
+                                    <input type="radio" name="dauer" id="dur-45" value="45 Minuten (15,00 €)" data-mins="45" data-price="15" class="duration-radio sr-only">
                                     <label for="dur-45" class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl bg-cream-light border border-sand cursor-pointer transition-all hover:border-cocoa">
                                         <span class="font-bold text-base">45 Minuten</span>
                                         <span class="text-xs opacity-80">15,00 €</span>
                                     </label>
                                 </div>
                                 <div>
-                                    <input type="radio" name="dauer" id="dur-60" value="60 Minuten (20,00 €)" data-mins="60" data-price="20,00 €" class="duration-radio sr-only" checked>
+                                    <input type="radio" name="dauer" id="dur-60" value="60 Minuten (20,00 €)" data-mins="60" data-price="20" class="duration-radio sr-only" checked>
                                     <label for="dur-60" class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl bg-cream-light border border-sand cursor-pointer transition-all hover:border-cocoa">
                                         <span class="font-bold text-base">60 Minuten</span>
                                         <span class="text-xs opacity-80">20,00 € · Beliebt</span>
                                     </label>
                                 </div>
                                 <div>
-                                    <input type="radio" name="dauer" id="dur-90" value="90 Minuten (30,00 €)" data-mins="90" data-price="30,00 €" class="duration-radio sr-only">
+                                    <input type="radio" name="dauer" id="dur-90" value="90 Minuten (30,00 €)" data-mins="90" data-price="30" class="duration-radio sr-only">
                                     <label for="dur-90" class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl bg-cream-light border border-sand cursor-pointer transition-all hover:border-cocoa">
                                         <span class="font-bold text-base">90 Minuten</span>
                                         <span class="text-xs opacity-80">30,00 € · Maximum</span>
@@ -685,29 +780,30 @@
                             </div>
 
                             <div class="space-y-1.5">
-                                <label for="gradeSelect" class="block text-sm font-bold text-cocoa">Klassenstufe (5. – 10. Klasse) *</label>
+                                <label for="gradeSelect" class="block text-sm font-bold text-cocoa">Klassenstufe (Grundschule – 10. Klasse) *</label>
                                 <select id="gradeSelect" name="klasse" required
                                     class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa focus:outline-none focus:border-cocoa transition-colors">
-                                    <option value="5. Klasse">5. Klasse</option>
-                                    <option value="6. Klasse">6. Klasse</option>
-                                    <option value="7. Klasse">7. Klasse</option>
-                                    <option value="8. Klasse" selected>8. Klasse</option>
-                                    <option value="9. Klasse">9. Klasse</option>
-                                    <option value="10. Klasse">10. Klasse</option>
+                                    <option value="Grundschule (1.–4. Klasse)" data-level="grundschule">Grundschule (1.–4. Klasse · nur Präsenz)</option>
+                                    <option value="5. Klasse" data-level="5">5. Klasse</option>
+                                    <option value="6. Klasse" data-level="6">6. Klasse</option>
+                                    <option value="7. Klasse" data-level="7">7. Klasse</option>
+                                    <option value="8. Klasse" data-level="8" selected>8. Klasse</option>
+                                    <option value="9. Klasse" data-level="9">9. Klasse (Englisch & Deutsch)</option>
+                                    <option value="10. Klasse" data-level="10">10. Klasse (Englisch & Deutsch)</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="space-y-1.5">
-                                <label for="contactEmail" class="block text-sm font-bold text-cocoa">E-Mail-Adresse (für Rückmeldung & Teams-Link) *</label>
+                                <label for="contactEmail" class="block text-sm font-bold text-cocoa">E-Mail-Adresse (für Rückmeldung & Link) *</label>
                                 <input type="email" id="contactEmail" name="email" required placeholder="name@beispiel.de"
                                     class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa placeholder-cocoa-muted/60 focus:outline-none focus:border-cocoa transition-colors">
                             </div>
 
                             <div class="space-y-1.5">
-                                <label for="preferredTime" class="block text-sm font-bold text-cocoa">Wunschtag / Uhrzeit & Telefon (optional)</label>
-                                <input type="text" id="preferredTime" name="wunschtermin" placeholder="z.B. Montag ab 16:00 Uhr"
+                                <label for="preferredTime" class="block text-sm font-bold text-cocoa">Wunschtag / Uhrzeit & PLZ bei Präsenz (optional)</label>
+                                <input type="text" id="preferredTime" name="wunschtermin" placeholder="z.B. Montag ab 16:00 Uhr, 33615 Bielefeld"
                                     class="w-full px-4 py-3 rounded-2xl bg-cream-light border border-sand text-cocoa placeholder-cocoa-muted/60 focus:outline-none focus:border-cocoa transition-colors">
                             </div>
                         </div>
@@ -721,18 +817,18 @@
 
                         <!-- Live-Preisvorschau EXAKT im Stil der Rechnungs-Gesamtbetrag-Zeile -->
                         <div class="bg-sand rounded-2xl px-5 py-4 space-y-2.5">
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between gap-3">
                                 <div>
                                     <span class="block text-xs font-bold uppercase tracking-wider text-cocoa-muted">Deine Auswahl</span>
-                                    <span id="summaryText" class="text-sm font-semibold text-cocoa">Nachhilfe Englisch, 8. Klasse · 60 Min.</span>
+                                    <span id="summaryText" class="text-sm font-semibold text-cocoa">Nachhilfe Englisch, 8. Klasse · 60 Min. · Online</span>
                                 </div>
-                                <div class="text-right">
+                                <div class="text-right shrink-0">
                                     <span class="block text-xs font-bold uppercase tracking-wider text-cocoa-muted">Gesamtbetrag</span>
                                     <span id="livePrice" class="font-display font-bold text-2xl text-cocoa">20,00 €</span>
                                 </div>
                             </div>
                             <p class="text-xs text-cocoa-muted pt-2 border-t border-cocoa/10">
-                                Hinweis: Bei kurzfristiger Absage (unter 12 Stunden vorher) berechne ich aufgrund der bereits investierten Vorbereitungszeit eine Teilrechnung von 10,00 €.
+                                Hinweis: Bei Präsenz-Nachhilfe kommen pauschal 5,00 € Anfahrt dazu (max. 10 km ab 33615 Bielefeld). Bei kurzfristiger Absage (unter 12 Stunden vorher) berechne ich aufgrund der bereits investierten Vorbereitungszeit eine Teilrechnung von 10,00 €.
                             </p>
                         </div>
 
@@ -767,7 +863,7 @@
             <div class="flex items-center gap-2">
                 <span class="text-cocoa text-lg">♥</span>
                 <span class="font-hand text-2xl font-bold text-cocoa">Alles Liebe, Siyona</span>
-                <span class="text-sm text-cocoa-muted">– Online-Nachhilfe für Klasse 5–10</span>
+                <span class="text-sm text-cocoa-muted">– Nachhilfe Online & in Bielefeld</span>
             </div>
             <div class="flex items-center gap-5 text-xs font-semibold text-cocoa-muted">
                 <a href="https://wa.me/qr/FUOB7OQW7QBRE1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cocoa hover:underline">
@@ -881,27 +977,77 @@
         });
 
         // Live-Preisrechner & Auswahl-Zusammenfassung aktualisieren
+        const modeRadios = document.querySelectorAll('input[name="unterrichtsform"]');
+        const modeOnline = document.getElementById('mode-online');
+        const modePraesenz = document.getElementById('mode-praesenz');
         const subjectRadios = document.querySelectorAll('input[name="fach"]');
+        const subMathe = document.getElementById('sub-mathe');
+        const subEnglisch = document.getElementById('sub-englisch');
         const durationRadios = document.querySelectorAll('input[name="dauer"]');
         const gradeSelect = document.getElementById('gradeSelect');
         const summaryText = document.getElementById('summaryText');
         const livePrice = document.getElementById('livePrice');
         const hiddenTotalPrice = document.getElementById('hiddenTotalPrice');
         const formSubject = document.getElementById('formSubject');
+        const ruleHint = document.getElementById('ruleHint');
+
+        function formatEuro(amount) {
+            return amount.toFixed(2).replace('.', ',') + ' €';
+        }
 
         function updateCalculator() {
+            const selectedOption = gradeSelect.options[gradeSelect.selectedIndex];
+            const level = selectedOption.getAttribute('data-level');
+            const grade = gradeSelect.value;
+            let hints = [];
+
+            // Regel 1: Grundschule nur in Präsenz
+            if (level === 'grundschule') {
+                modeOnline.disabled = true;
+                if (modeOnline.checked) {
+                    modePraesenz.checked = true;
+                }
+                hints.push('Für die Grundschule biete ich die Nachhilfe ausschließlich in Präsenz an.');
+            } else {
+                modeOnline.disabled = false;
+            }
+
+            // Regel 2: Mathe aktuell nur bis zur 8. Klasse
+            if (level === '9' || level === '10') {
+                subMathe.disabled = true;
+                if (subMathe.checked) {
+                    subEnglisch.checked = true;
+                }
+                hints.push('Mathe biete ich aktuell erstmal bis zur 8. Klasse an.');
+            } else {
+                subMathe.disabled = false;
+            }
+
+            if (hints.length > 0) {
+                ruleHint.textContent = hints.join(' ');
+                ruleHint.classList.remove('hidden');
+            } else {
+                ruleHint.classList.add('hidden');
+            }
+
+            const selectedModeEl = document.querySelector('input[name="unterrichtsform"]:checked');
+            const isPraesenz = selectedModeEl.id === 'mode-praesenz';
+            const travelFee = parseFloat(selectedModeEl.getAttribute('data-fee')) || 0;
+            const modeLabel = isPraesenz ? 'Präsenz (+ 5 € Anfahrt)' : 'Online';
+
             const selectedSubject = document.querySelector('input[name="fach"]:checked').value;
             const selectedDurationEl = document.querySelector('input[name="dauer"]:checked');
             const durationMins = selectedDurationEl.getAttribute('data-mins');
-            const priceFormatted = selectedDurationEl.getAttribute('data-price');
-            const grade = gradeSelect.value;
+            const basePrice = parseFloat(selectedDurationEl.getAttribute('data-price')) || 0;
+            const totalFormatted = formatEuro(basePrice + travelFee);
 
-            summaryText.textContent = `Nachhilfe ${selectedSubject}, ${grade} · ${durationMins} Min.`;
-            livePrice.textContent = priceFormatted;
-            hiddenTotalPrice.value = priceFormatted;
-            formSubject.value = `Neue Nachhilfe-Anfrage: ${selectedSubject} (${grade}, ${durationMins} Min.)`;
+            summaryText.textContent = `Nachhilfe ${selectedSubject}, ${grade} · ${durationMins} Min. · ${modeLabel}`;
+            livePrice.textContent = totalFormatted;
+            hiddenTotalPrice.value = totalFormatted;
+            formSubject.value = `Neue Nachhilfe-Anfrage: ${selectedSubject} (${grade}, ${durationMins} Min., ${modeLabel})`;
         }
 
+        modeRadios.forEach(r => r.addEventListener('change', updateCalculator));
         subjectRadios.forEach(r => r.addEventListener('change', updateCalculator));
         durationRadios.forEach(r => r.addEventListener('change', updateCalculator));
         gradeSelect.addEventListener('change', updateCalculator);
@@ -934,6 +1080,8 @@
             const subject = document.querySelector('input[name="fach"]:checked').value;
             const selectedDurationEl = document.querySelector('input[name="dauer"]:checked');
             const durationMins = selectedDurationEl.getAttribute('data-mins');
+            const selectedModeEl = document.querySelector('input[name="unterrichtsform"]:checked');
+            const modeText = selectedModeEl.id === 'mode-praesenz' ? 'Präsenz in Bielefeld' : 'Online via Teams';
             const grade = gradeSelect.value;
 
             // Ladezustand aktivieren
@@ -952,7 +1100,7 @@
                 });
 
                 if (response.ok) {
-                    modalSummary.innerHTML = `Danke für dein Vertrauen, <strong class="text-cocoa">${name}</strong>! Deine Anfrage für <strong class="text-cocoa">${subject} (${grade}, ${durationMins} Min.)</strong> wurde erfolgreich abgeschickt. Ich melde mich ganz bald bei dir!`;
+                    modalSummary.innerHTML = `Danke für dein Vertrauen, <strong class="text-cocoa">${name}</strong>! Deine Anfrage für <strong class="text-cocoa">${subject} (${grade}, ${durationMins} Min., ${modeText})</strong> wurde erfolgreich abgeschickt. Ich melde mich ganz bald bei dir!`;
                     
                     confirmationModal.classList.remove('hidden');
                     confirmationModal.classList.add('flex');
@@ -990,8 +1138,8 @@
                     <p><strong>Angaben gemäß § 5 DDG:</strong></p>
                     <p>
                         Siyona Wongkongkaew<br>
-                        Ketziner Str. 100<br>
-                        14476 Potsdam<br>
+                        Sieben Hügel 7<br>
+                        33615 Bielefeld-Schildesche<br>
                         Deutschland
                     </p>
                     <p>
@@ -1007,7 +1155,7 @@
                 legalTitle.textContent = 'Datenschutz';
                 legalContent.innerHTML = `
                     <p><strong>Datenschutz auf einen Blick:</strong></p>
-                    <p>Deine eingegebenen Daten im Anfrageformular (Name, E-Mail-Adresse, Klassenstufe, Fach, Wunschtermin und Nachricht) werden über den Dienst <strong>Formspree</strong> an mich übermittelt und ausschließlich zur Bearbeitung deiner Nachhilfe-Anfrage sowie zur Zusendung des Microsoft-Teams-Besprechungslinks verwendet.</p>
+                    <p>Deine eingegebenen Daten im Anfrageformular (Name, E-Mail-Adresse, Klassenstufe, Fach, Unterrichtsform, Wunschtermin und Nachricht) werden über den Dienst <strong>Formspree</strong> an mich übermittelt und ausschließlich zur Bearbeitung deiner Nachhilfe-Anfrage sowie zur Terminabstimmung bzw. Zusendung des Microsoft-Teams-Besprechungslinks verwendet.</p>
                     <p>Es erfolgt keine Weitergabe deiner Daten an Dritte zu Werbezwecken.</p>
                 `;
             }
@@ -1048,6 +1196,9 @@
                 behavior: 'smooth'
             });
         });
+
+        // Initialen Rechner-Status setzen
+        updateCalculator();
     </script>
 </body>
 </html>
